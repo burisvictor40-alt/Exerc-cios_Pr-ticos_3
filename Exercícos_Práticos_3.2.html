@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<html>  
+<body>
+    <h1 style="color: black;"> Gerador de Lista </h1>
+
+    <form action="/submit" method="post">
+        <input type="number" placeholder="Digite a quantidade de itens" id="quantidade">
+
+        <button type="button" onclick="listaNome()">Gerar Lista</button>
+    </form>
+ 
+    <p id="saida" style="color: black;"></p>
+
+<script> 
+    function listaNome() {
+            let inputElement = document.getElementById("quantidade");
+            let quantidadeInput = inputElement.value;
+            let saida = document.getElementById("saida");
+            
+            let quantidade = parseInt(quantidadeInput);
+            const nome = "Victor";
+            
+            saida.innerHTML = ''; 
+
+            if (isNaN(quantidade) || quantidade < 1) {
+                saida.innerHTML = '<p style="color: black;">Por favor, insira um número válido.</p>';
+                return;
+            }
+
+            if (quantidade > 5) {
+                 saida.innerHTML = '<p style="color: black;">Limite máximo de 5 itens atingido.</p>';
+                 quantidade = 5;
+            }
+
+            let lista = document.createElement('ul'); 
+
+            for (let i = 1; i <= quantidade; i++) {
+                let item = document.createElement('li');
+                
+                item.textContent = "Seu nome é " + nome + " " + i; 
+                
+                lista.appendChild(item);
+            }
+
+            saida.appendChild(lista);
+        }
+</script>
+  
+</body>    
+</html>

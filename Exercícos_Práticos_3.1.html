@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<html>  
+<body>
+    <h1 style="color: black;"> Bem-Vindo! </h1>
+    <p style="color: black;">Digite o seu nome:</p>
+
+    <form action="/submit" method="post">
+        <input type="text" placeholder="Seu nome" name="nome" id="nome">
+        <button type="button" onclick="validarNome()">Clique aqui</button>
+    </form>
+ 
+    <p id="Resposta" style="color: black;"></p>
+  
+
+    <script>
+        function validarNome() {
+            let nome = document.getElementById("nome").value;
+            let resposta = document.getElementById("Resposta");
+
+            if (nome) {
+                resposta.textContent = "Olá " + nome + ", Seja bem-vindo à página do aluno(a):";
+            } else {
+                resposta.textContent = "Por favor, insira o seu nome."
+            }
+        }
+    </script>
+</body>    
+</html>
